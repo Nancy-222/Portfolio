@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications — Nancy Abi Farah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --accent:#6ea3ff; 
+      --primary:#2b6df6; 
+      --nav-bg-1:#0b0712; 
+      --nav-bg-2:#1b1026;
+      --bg-dark: #0f0a1a;
+      --card-bg: rgba(17, 24, 39, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0b0712 0%, #0f0a1a 100%);
+      color: #cfe1ff;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Header styles */
+    .site-header{
+      background: linear-gradient(180deg, var(--nav-bg-1) 0%, var(--nav-bg-2) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+    .header-inner{ 
+      max-width:1200px; 
+      margin:0 auto; 
+      padding:12px 28px; 
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between; 
+      gap:16px; 
+    }
+    .brand { 
+      display:flex; 
+      align-items:center; 
+      gap:12px; 
+      text-decoration:none; 
+      color:inherit; 
+    }
+    .logo { 
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background:var(--primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#fff; 
+    }
+
+    .main-nav { }
+    .menu { 
+      display:flex; 
+      gap:18px; 
+      list-style:none; 
+      margin:0; 
+      padding:0; 
+      align-items:center; 
+    }
+    .menu li { margin:0; }
+    .menu a {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:8px;
+      text-decoration:none;
+      color:#cfe1ff;
+      font-weight:600;
+      font-size:15px;
+      transition: background 180ms ease, transform 160ms ease, color 160ms ease;
+      position:relative;
+    }
+    .menu a:hover { 
+      transform: translateY(-3px); 
+      background: rgba(255,255,255,0.02); 
+      color:#fff; 
+    }
+
+    .menu a .icon { 
+      display:inline-flex !important; 
+      align-items:center; 
+      justify-content:center; 
+      width:18px; 
+      height:18px; 
+      color:inherit; 
+    }
+    .menu a .icon svg { 
+      width:18px; 
+      height:18px; 
+      display:block !important; 
+      fill: currentColor; 
+      stroke: none; 
+    }
+
+    .menu a.active { color: var(--accent); }
+    .menu a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 4px 10px rgba(110,163,255,0.12);
+    }
+
+    /* Main content */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 3rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .page-header h1 .highlight {
+      color: var(--accent);
+    }
+
+    .page-header p {
+      font-size: 1.15rem;
+      color: #9fb8ff;
+    }
+
+    /* Certifications grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(110, 163, 255, 0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .cert-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 50px rgba(110, 163, 255, 0.2);
+      border-color: rgba(110, 163, 255, 0.4);
+    }
+
+    .cert-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #e5e7eb 0%, #f3f4f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(110, 163, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .cert-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cert-content {
+      padding: 2rem;
+    }
+
+    .cert-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .cert-description {
+      font-size: 1rem;
+      color: #a5b4fc;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      text-align: justify;
+    }
+
+    .cert-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cert-platform {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cert-date {
+      font-size: 0.95rem;
+      color: #8892b0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #7a8db0;
+      font-size: 0.95rem;
+      margin-top: 5rem;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner { 
+        padding: 10px 16px; 
+      }
+      .menu { 
+        gap: 8px; 
+        flex-wrap: wrap; 
+      }
+      .menu a { 
+        padding: 8px; 
+        font-size: 14px; 
+      }
+      main {
+        padding: 3rem 1.5rem;
+      }
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      .certs-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" role="banner" aria-label="Site header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Nancy Abi Farah — Home">
+      <div class="logo" aria-hidden="true">NA</div>
+      <div class="brand-text" style="line-height:1;">
+        <div class="brand-name" style="font-weight:700;color:#fff">Nancy Abi Farah</div>
+        <div class="brand-sub" style="font-size:12px;color:#9fb8ff">AI and Software Engineer</div>
+      </div>
+    </a>
+
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <ul class="menu" role="menubar" aria-label="Primary navigation">
+        <li role="none">
+          <a href="index.html" data-nav="index.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v8H6v-8H3z"></path></svg>
+            </span>
+            <span class="label">Home</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="about.html" data-nav="about.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"></path></svg>
+            </span>
+            <span class="label">About</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="education.html" data-nav="education.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 7l11 5 9-4.09V17h2V7zM3 9.15v3.7l6 2.73V19h2v-3.42l6-2.73v-3.7L12 12z"></path></svg>
+            </span>
+            <span class="label">Education</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="projects.html" data-nav="projects.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7v13h18V7H3zm2 2h14v9H5V9z"></path></svg>
+            </span>
+            <span class="label">Projects</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="experiences.html" data-nav="experiences.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M10 2h4v2h5v4H5V4h5V2zM3 9h18v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+            </span>
+            <span class="label">Experiences</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 2h7l5 5v13a2 2 0 01-2 2H6z"></path></svg>
+            </span>
+            <span class="label">Resume</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="certifications.html" data-nav="certifications.html" role="menuitem" class="active">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 9l-4 3.5L17 19l-5-3-5 3 1-6.5L2 9l5.5-1.5z"></path></svg>
+            </span>
+            <span class="label">Certifications</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-header">
+    <h1>My Recent <span class="highlight">Projects</span></h1>
+    <p>In this section you'll find some of the projects I've worked on recently.</p>
+  </div>
+
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="RL.JPG" alt="Reinforcement Learning Project" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">Reinforcement Learning for Autonomous Highway & Racetrack Control</h3>
+        <p class="cert-description">
+          Developed and evaluated RL agents across multiple environments: a discrete-action highway scenario using Deep Q-Networks for collision avoidance and lane changing; a continuous-action racetrack via REINFORCE; and benchmarking PPO, A2C & SAC with Stable-Baselines3, complete with TensorBoard logging and policy evaluation.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Academic Project</div>
+          <div class="cert-date">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="head.JPG" alt="Image Retrieval Project" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">Image Retrieval for Catalog Navigation</h3>
+        <p class="cert-description">
+          Developed a visual search system for Dior products using two approaches: direct similarity search and category classification followed by similarity search. Utilized CLIP, EfficientNet, and Vision Transformers (ViT) for feature extraction. The methodology enhances accuracy and efficiency of product identification within the catalog.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Headmind Partners</div>
+          <div class="cert-date">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="detect.JPG" alt="Airbus Project" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">AI Algorithm Qualification for Composite Parts Defect Detection</h3>
+        <p class="cert-description">
+          Qualification et Certification d'un algorithme d'IA pour la détection de défauts sur clichés Rx de pièces composites. Developed and validated machine learning models for automated defect detection in X-ray images of composite helicopter parts, ensuring compliance with aerospace quality standards.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Airbus Hélicoptères</div>
+          <div class="cert-date">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="video.jpg" alt="Video Editing AI Project" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">AI-Powered Video Editing with Web Interface</h3>
+        <p class="cert-description">
+          Developed an AI model for automated video editing with a web-based interface. The system uses machine learning algorithms to analyze video content, perform intelligent cuts, transitions, and effects application. Implemented a user-friendly web interface for seamless interaction and editing control.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Projet Info Num</div>
+          <div class="cert-date">2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="tictactoe.JPG" alt="AI with Python CS50 Projects" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">AI with Python CS50 Projects</h3>
+        <p class="cert-description">
+          Completed Harvard's CS50 AI course covering search algorithms, knowledge representation, uncertainty modeling with Bayesian networks, optimization techniques, machine learning with scikit-learn, neural networks with TensorFlow, natural language processing, and developed multiple AI projects including Tic-Tac-Toe with Minimax, PageRank algorithm, and heredity probability calculations.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Harvard University</div>
+          <div class="cert-date">2023</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="arduino.JPG" alt="Liquid Level Meter" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">Liquid Level Meter</h3>
+        <p class="cert-description">
+          Designed and implemented an Arduino-based liquid meter system to measure and display the fluid level within a container. Utilized ultrasonic sensors for accurate level detection and LCD display for real-time monitoring. Integrated alert system for low/high level warnings.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Personal Project</div>
+          <div class="cert-date">2023</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="money.JPG" alt="Money Management Tool" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">Money Management Tool</h3>
+        <p class="cert-description">
+          Developed a comprehensive web application for expense tracking and financial management. Features include budget planning, expense categorization, visual analytics with charts, transaction history, and financial goal tracking. Built with modern web technologies for responsive design across devices.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Personal Project</div>
+          <div class="cert-date">2023</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="car.JPG" alt="Self-Driving LEGO Car" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">Self-Driving Car with LEGO Mindstorms</h3>
+        <p class="cert-description">
+          Built a self-driving car using LEGO Mindstorms EV3 software as part of Personal Project Work (TPE). Implemented autonomous navigation algorithms, obstacle detection using ultrasonic sensors, line-following capabilities, and programmed decision-making logic for path planning and collision avoidance.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">Academic Project (TPE)</div>
+          <div class="cert-date">2022</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-image">
+        <img src="freecodecamp.JPG" alt="FreeCodeCamp Projects" class="cert-img">
+      </div>
+      <div class="cert-content">
+        <h3 class="cert-title">FreeCodeCamp Web Development Projects</h3>
+        <p class="cert-description">
+          Created multiple web design pages using CSS and HTML on freeCodeCamp platform, including technical documentation pages, survey forms, product landing pages, and portfolio websites. Demonstrated proficiency in responsive web design, accessibility standards, and modern CSS layout techniques.
+        </p>
+        <div class="cert-meta">
+          <div class="cert-platform">freeCodeCamp</div>
+          <div class="cert-date">2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>© <span id="year"></span> Nancy Abi Farah</div>
+</footer>
+
+<script>
+  // Set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mark active nav link
+  (function markActive(){
+    try {
+      const path = location.pathname.replace(/\/+$/, '') || 'index.html';
+      document.querySelectorAll('.menu a').forEach(a=>{
+        const nav = a.getAttribute('data-nav') || new URL(a.href, location.origin).pathname;
+        const navNormalized = (nav || '').replace(/\/+$/, '') || 'index.html';
+        if (navNormalized === path || (path === '/' && navNormalized === 'index.html')) {
+          a.classList.add('active');
+          a.setAttribute('aria-current','page');
+        } else {
+          a.classList.remove('active');
+          a.removeAttribute('aria-current');
+        }
+      });
+    } catch(e){ /* ignore */ }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nancy Abi Farah — Home</title>
+  <meta name="description" content="Nancy Abi Farah — AI Engineer. Minimal home + links to About, Education, Projects, Experiences." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* layout helpers */
+    :root { --accent:#6ea3ff; --primary:#2b6df6; --bg-text:#d6e7ff; }
+    body { background: #071028; color: #fff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; }
+    .wrap { max-width:1200px; margin:0 auto; padding:0 28px; }
+
+    .hero-min { display:flex; align-items:center; gap:40px; padding:80px 0; position:relative; }
+    .hero-left { flex:1; max-width:720px; color: #fff; }
+    .eyebrow { font-weight:600; color:#a8c0ff; margin-bottom:12px; }
+    .display-title { font-size:48px; margin:8px 0 18px; line-height:1.05; color:#fff; font-weight:400; }
+    .name-accent { color:var(--accent); font-weight:700; display:inline-block; }
+    .lead { font-size:20px; color: #cfe1ff; max-width:680px; margin-bottom:28px; opacity:0; transform: translateY(8px); transition: 420ms ease; }
+    .hero-actions { display:flex; gap:12px; margin-top:8px; opacity:0; transform: translateY(8px); transition: 420ms ease; }
+    .btn { padding:12px 18px; border-radius:8px; text-decoration:none; display:inline-block; font-weight:600; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-ghost { background:transparent; border:1px solid rgba(255,255,255,0.12); color:#fff; }
+
+    .hero-right { width:420px; flex:0 0 420px; display:flex; justify-content:center; align-items:center; position:relative; }
+    .avatar-shell { width:420px; height:420px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#3f6be6; box-shadow: 0 10px 30px rgba(0,0,0,0.45); transform: translateX(60px) scale(.98); opacity:0; transition: 700ms cubic-bezier(.2,.9,.3,1); }
+    .avatar-shell.enter { transform: translateX(0) scale(1); opacity:1; }
+    .hero-avatar { width:95%; height:95%; object-fit:cover; border-radius:50%; display:block; }
+
+    /* typing cursor */
+    .typing-cursor { display:inline-block; width:2px; height:1.1em; background: #fff; margin-left:8px; vertical-align:middle; opacity:0; transform: translateY(-2px); animation: blink 1s steps(2, start) infinite; }
+    .typing-cursor.show { opacity:1; }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* wave animation for emoji */
+    .wave-emoji { display:inline-block; transform-origin: 70% 70%; }
+    .wave { animation: wave 1s ease-in-out 0s 3; }
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-8deg); }
+      45% { transform: rotate(14deg); }
+      60% { transform: rotate(-4deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* fade-ins for lead and actions */
+    .fade-in { opacity:1 !important; transform: translateY(0) !important; }
+
+    /* detailed intro */
+    .intro-detailed { padding:60px 0 40px; }
+    .intro-heading { font-size:48px; letter-spacing:2px; color:#fff; text-transform:uppercase; margin-bottom:22px; }
+    .intro-paragraphs { color:var(--bg-text); line-height:1.9; font-size:18px; max-width:980px; }
+    .intro-paragraphs p { margin-bottom:20px; }
+
+    /* social list below intro */
+    .find-me { margin-top:36px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+    .find-me h3 { margin:0; color:#fff; font-size:28px; letter-spacing:2px; }
+    .sp-icons { display:flex; gap:10px; margin-top:6px; }
+    .sp-btn {
+      background: rgba(255,255,255,0.08);
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      color: #fff;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .sp-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+    /* Force svg fills/strokes to white so icons are visible */
+    .sp-btn svg,
+    .sp-btn svg path,
+    .sp-btn svg circle,
+    .sp-btn svg rect,
+    .sp-btn svg g {
+      fill: #ffffff !important;
+      stroke: #ffffff !important;
+      color: #ffffff !important;
+    }
+    .sp-btn svg { width:18px; height:18px; display:block; }
+
+    /* footer */
+    footer.site-footer { padding:30px 0; color:#9fb8ff; }
+
+    @media (max-width:900px) {
+      .hero-min { flex-direction:column-reverse; padding:40px 0; gap:28px; }
+      .hero-right { width:240px; flex:0 0 240px; }
+      .avatar-shell { width:240px; height:240px; }
+      .display-title { font-size:36px; }
+      .intro-heading { font-size:32px; }
+    }
+  </style>
+</head>
+<body>
+    <header class="site-header" role="banner" aria-label="Site header">
+        <style>
+          :root { --accent:#6ea3ff; --primary:#2b6df6; --nav-bg-1:#0b0712; --nav-bg-2:#1b1026; }
+          .site-header{
+            background: linear-gradient(180deg, var(--nav-bg-1) 0%, var(--nav-bg-2) 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+          }
+          .header-inner{ max-width:1200px; margin:0 auto; padding:12px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+          .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+          .logo { width:44px;height:44px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff; }
+      
+          .main-nav { }
+          .menu { display:flex; gap:18px; list-style:none; margin:0; padding:0; align-items:center; }
+          .menu li { margin:0; }
+          .menu a {
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            padding:8px 10px;
+            border-radius:8px;
+            text-decoration:none;
+            color:#cfe1ff;
+            font-weight:600;
+            font-size:15px;
+            transition: background 180ms ease, transform 160ms ease, color 160ms ease;
+            position:relative;
+          }
+          .menu a:hover { transform: translateY(-3px); background: rgba(255,255,255,0.02); color:#fff; }
+      
+          /* Icon styles — FORCE icons to be visible in all states */
+          .menu a .icon { display:inline-flex !important; align-items:center; justify-content:center; width:18px; height:18px; color:inherit; }
+          .menu a .icon svg { width:18px; height:18px; display:block !important; fill: currentColor; stroke: none; }
+      
+          /* ensure icons stay visible for visited/active/focus */
+          .menu a,
+          .menu a:visited,
+          .menu a:focus,
+          .menu a:active,
+          .menu a:hover,
+          .menu a.active {
+            color: inherit;
+          }
+          .menu a .icon,
+          .menu a:visited .icon,
+          .menu a:focus .icon,
+          .menu a:active .icon,
+          .menu a:hover .icon,
+          .menu a.active .icon {
+            display: inline-flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+      
+          /* active indicator */
+          .menu a.active { color: var(--accent); }
+          .menu a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -6px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 4px 10px rgba(110,163,255,0.12);
+          }
+      
+          /* responsive */
+          @media (max-width:900px){
+            .header-inner{ padding:10px 16px; }
+            .menu{ gap:8px; flex-wrap:wrap; }
+            .menu a{ padding:8px; font-size:14px; }
+          }
+        </style>
+      
+        <div class="header-inner">
+          <a class="brand" href="index.html" aria-label="Nancy Abi Farah — Home">
+            <div class="logo" aria-hidden="true">NA</div>
+            <div class="brand-text" style="line-height:1;">
+              <div class="brand-name" style="font-weight:700;color:#fff">Nancy Abi Farah</div>
+              <div class="brand-sub" style="font-size:12px;color:#9fb8ff">AI and Software Engineer</div>
+            </div>
+          </a>
+      
+          <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <ul class="menu" role="menubar" aria-label="Primary navigation">
+              <li role="none">
+                <a href="index.html" data-nav="index.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v8H6v-8H3z"></path></svg>
+                  </span>
+                  <span class="label">Home</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="about.html" data-nav="about.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"></path></svg>
+                  </span>
+                  <span class="label">About</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="education.html" data-nav="education.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L1 7l11 5 9-4.09V17h2V7zM3 9.15v3.7l6 2.73V19h2v-3.42l6-2.73v-3.7L12 12z"></path></svg>
+                  </span>
+                  <span class="label">Education</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="projects.html" data-nav="projects.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 7v13h18V7H3zm2 2h14v9H5V9z"></path></svg>
+                  </span>
+                  <span class="label">Projects</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="experiences.html" data-nav="experiences.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M10 2h4v2h5v4H5V4h5V2zM3 9h18v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+                  </span>
+                  <span class="label">Experiences</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="Nancy ABI FARAH CV.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M6 2h7l5 5v13a2 2 0 01-2 2H6z"></path></svg>
+                  </span>
+                  <span class="label">Resume</span>
+                </a>
+              </li>
+      
+              <li role="none">
+                <a href="certifications.html" data-nav="certifications.html" role="menuitem">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 9l-4 3.5L17 19l-5-3-5 3 1-6.5L2 9l5.5-1.5z"></path></svg>
+                  </span>
+                  <span class="label">Certifications</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      
+        <script>
+          // Mark the active nav link (client-side) based on current pathname.
+          (function markActive(){
+            try {
+              const path = location.pathname.replace(/\/+$/, '') || 'index.html';
+              document.querySelectorAll('.menu a').forEach(a=>{
+                const nav = a.getAttribute('data-nav') || new URL(a.href, location.origin).pathname;
+                const navNormalized = (nav || '').replace(/\/+$/, '') || 'index.html';
+                if (navNormalized === path || (path === '/' && navNormalized === 'index.html')) {
+                  a.classList.add('active');
+                  a.setAttribute('aria-current','page');
+                } else {
+                  a.classList.remove('active');
+                  a.removeAttribute('aria-current');
+                }
+              });
+            } catch(e){ /* ignore */ }
+          })();
+        </script>
+      </header>
+
+  <main class="wrap">
+    <!-- HERO: left text (Hi There) + right large circular avatar -->
+    <section class="hero hero-min" aria-label="Intro hero">
+      <div class="hero-left" aria-live="polite">
+        <p class="eyebrow">AI and Software Engineer · Full Stack development</p>
+
+        <!-- Animated greeting: we'll type the greeting and the name -->
+        <h2 class="display-title" id="greetingLine">
+          <span id="greetingText" aria-hidden="true"></span>
+          <span id="waveEmoji" class="wave-emoji" aria-hidden="true">👋</span>
+          <span class="typing-cursor" id="cursor1" aria-hidden="true"></span>
+        </h2>
+
+        <h1 class="display-title" style="margin-top:8px; font-size:44px;">
+          <span id="namePrefix" aria-hidden="true"></span>
+          <span id="nameAccent" class="name-accent" aria-hidden="true"></span>
+          <span class="typing-cursor" id="cursor2" aria-hidden="true"></span>
+        </h1>
+
+        <p class="lead" id="leadText">
+          I design and ship AI-driven solutions for digital transformation and quality control, specializing in production-ready ML pipelines, computer vision systems, and multimodal AI applications.
+        </p>
+
+        <div class="hero-actions" id="heroActions">
+          <a class="btn btn-primary" href="#intro" rel="noopener noreferrer">Let me introduce myself</a>
+          <a class="btn btn-ghost" href="projects.html" target="_blank" rel="noopener noreferrer">View projects</a>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="avatar-shell" aria-hidden="true">
+          <img src="Nancy.jpeg" alt="Nancy Abi Farah — portrait" class="hero-avatar" onerror="this.src='https://via.placeholder.com/420x420.png?text=Your+Portrait'">
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED INTRO -->
+    <section id="intro" class="intro-detailed" aria-labelledby="intro-heading">
+      <h2 id="intro-heading" class="intro-heading">LET ME INTRODUCE MYSELF</h2>
+
+      <div class="intro-paragraphs">
+        <p>
+          It all began with curiosity and early programming experiences that led me to discover algorithms and machine learning.
+        </p>
+      
+        <p>
+          Currently completing my final year in Artificial Intelligence Engineering at CentraleSupélec, I've gained hands-on experience in computer vision, GenAI, and ML deployment. I recently finished my end-of-studies internship at Alten Paris, leading AI-driven digitalization projects for supplier data processes.
+        </p>
+      
+        <p>
+          I'm passionate about building end-to-end AI solutions that deliver measurable impact—from multimodal RAG chatbots to defect detection systems for aerospace applications. I thrive on creating production-ready systems that combine technical excellence with real-world business value.
+        </p>
+      
+        <p>
+          As a collaborative engineer, I value teamwork, clear communication, and applying AI innovation to solve meaningful challenges. Whether optimizing production line efficiency or developing visual search systems, I'm always looking for opportunities to make a practical impact.
+        </p>
+      </div>
+
+      <!-- FIND ME ON -->
+      <div class="find-me" role="region" aria-label="Find me on">
+        <h3>FIND ME ON</h3>
+        <div class="sp-sub" style="color:#bcd7ff; font-size:15px;">
+          Feel free to <a href="https://linkedin.com/in/nancy-abi-farah" target="_blank" rel="noopener noreferrer" style="color:inherit;">connect</a> with me
+        </div>
+
+        <div class="sp-icons" role="navigation" aria-label="Social links">
+          <a class="sp-btn" href="https://github.com/Nancy-222" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.01.07 1.55 1.03 1.55 1.03.9 1.54 2.36 1.1 2.94.84.09-.66.35-1.1.63-1.35-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.71.115 2.51.34 1.9-1.3 2.74-1.02 2.74-1.02.55 1.38.21 2.4.10 2.65.64.7 1.03 1.6 1.03 2.69 0 3.83-2.34 4.67-4.57 4.92.36.31.69.92.69 1.85 0 1.34-.01 2.41-.01 2.74 0 .27.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"></path></svg>
+          </a>
+
+          <a class="sp-btn" href="https://linkedin.com/in/nancy-abi-farah" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v15H0V8zm7 0h4.8v2.1h.1c.7-1.3 2.4-2.7 5-2.7 5.3 0 6.3 3.5 6.3 8v8.6H17V17.5c0-2.4 0-5.5-3.3-5.5-3.3 0-3.8 2.6-3.8 5.3V23H7V8z"></path></svg>
+          </a>
+
+          <a class="sp-btn" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A4.8 4.8 0 1016.8 13 4.8 4.8 0 0012 8.2zm6.5-3.6a1.2 1.2 0 11-1.2 1.2 1.2 1.2 0 011.2-1.2z"></path></svg>
+          </a>
+
+          <a class="sp-btn" href="mailto:Nancy.abi.farah@hotmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <p>© <span id="year"></span> Nancy Abi Farah</p>
+          <p class="muted small">Use the links above to open detailed pages (About, Education, Projects, Experiences).</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // small helpers
+    function sleep(ms){ return new Promise(res=>setTimeout(res,ms)); }
+    function typeText(el, text, speed=60, cursor=null){
+      return new Promise(async (resolve)=>{
+        el.textContent = '';
+        if(cursor) cursor.classList.add('show');
+        const chars = Array.from(text); // proper handling of emoji / surrogate pairs
+        for(let i=0;i<chars.length;i++){
+          el.textContent += chars[i];
+          await sleep(speed);
+        }
+        if(cursor) cursor.classList.remove('show');
+        resolve();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async ()=> {
+      const greetingEl = document.getElementById('greetingText');
+      const waveEl = document.getElementById('waveEmoji');
+      const namePrefixEl = document.getElementById('namePrefix');
+      const nameAccentEl = document.getElementById('nameAccent');
+      const avatarShell = document.querySelector('.avatar-shell');
+      const lead = document.getElementById('leadText');
+      const actions = document.getElementById('heroActions');
+      const cursor1 = document.getElementById('cursor1');
+      const cursor2 = document.getElementById('cursor2');
+
+      // animate greeting line
+      await typeText(greetingEl, 'Hi There!', 50, cursor1);
+      // wave hand
+      waveEl.classList.add('wave');
+
+      await sleep(300);
+
+      // type the name: prefix + typed accent
+      namePrefixEl.textContent = "I'm ";
+      await typeText(nameAccentEl, 'Nancy Abi Farah', 80, cursor2);
+
+      // reveal avatar and the rest
+      avatarShell.classList.add('enter');
+      lead.classList.add('fade-in');
+      actions.classList.add('fade-in');
+
+      // accessibility: announce completion
+      const heroLeft = document.querySelector('.hero-left');
+      heroLeft.setAttribute('aria-live','polite');
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

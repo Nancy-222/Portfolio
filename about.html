@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Nancy Abi Farah</title>
+  <meta name="description" content="About Nancy Abi Farah — background, interests, and expertise." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --accent:#6ea3ff; 
+      --primary:#2b6df6; 
+      --nav-bg-1:#0b0712; 
+      --nav-bg-2:#1b1026;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0b0712 0%, #0f0a1a 100%);
+      color: #cfe1ff;
+      min-height: 100vh;
+    }
+
+
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(180deg, var(--nav-bg-1) 0%, var(--nav-bg-2) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+    .header-inner{ 
+      max-width:1200px; 
+      margin:0 auto; 
+      padding:12px 28px; 
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between; 
+      gap:16px; 
+    }
+    .brand { 
+      display:flex; 
+      align-items:center; 
+      gap:12px; 
+      text-decoration:none; 
+      color:inherit; 
+    }
+    .logo { 
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background:var(--primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#fff; 
+    }
+
+    .menu { 
+      display:flex; 
+      gap:18px; 
+      list-style:none; 
+      margin:0; 
+      padding:0; 
+      align-items:center; 
+    }
+    .menu li { margin:0; }
+    .menu a {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:8px;
+      text-decoration:none;
+      color:#cfe1ff;
+      font-weight:600;
+      font-size:15px;
+      transition: background 180ms ease, transform 160ms ease, color 160ms ease;
+      position:relative;
+    }
+    .menu a:hover { 
+      transform: translateY(-3px); 
+      background: rgba(255,255,255,0.02); 
+      color:#fff; 
+    }
+
+    .menu a .icon { 
+      display:inline-flex !important; 
+      align-items:center; 
+      justify-content:center; 
+      width:18px; 
+      height:18px; 
+      color:inherit; 
+    }
+    .menu a .icon svg { 
+      width:18px; 
+      height:18px; 
+      display:block !important; 
+      fill: currentColor; 
+      stroke: none; 
+    }
+
+    .menu a,
+    .menu a:visited,
+    .menu a:focus,
+    .menu a:active,
+    .menu a:hover,
+    .menu a.active {
+      color: inherit;
+    }
+    .menu a .icon,
+    .menu a:visited .icon,
+    .menu a:focus .icon,
+    .menu a:active .icon,
+    .menu a:hover .icon,
+    .menu a.active .icon {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .menu a.active { color: var(--accent); }
+    .menu a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 4px 10px rgba(110,163,255,0.12);
+    }
+
+    /* Main content */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 3rem;
+    }
+
+    .page-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: #fff;
+    }
+
+    .page-title .highlight {
+      color: var(--accent);
+    }
+
+    /* About content grid */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #cfe1ff;
+      text-align: justify;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .about-text a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .about-text a:hover {
+      color: #fff;
+    }
+
+    .school-logos {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding: 2rem;
+      background: rgba(17, 24, 39, 0.5);
+      border-radius: 16px;
+      border: 1px solid rgba(110, 163, 255, 0.1);
+    }
+
+    .logo-item {
+      text-align: center;
+    }
+
+    .logo-item img {
+      max-width: 100%;
+      height: auto;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    /* Quote section */
+    .quote-section {
+      text-align: center;
+      margin: 5rem 0;
+      padding: 3rem 2rem;
+    }
+
+    .quote-text {
+      font-size: 1.5rem;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .quote-author {
+      font-size: 1.1rem;
+      color: #9fb8ff;
+    }
+
+    /* Expertise section */
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #fff;
+    }
+
+    .section-title .highlight {
+      color: var(--accent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .skill-card {
+      aspect-ratio: 1;
+      background: rgba(17, 24, 39, 0.6);
+      border: 1px solid rgba(110, 163, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(110, 163, 255, 0.4);
+      box-shadow: 0 8px 25px rgba(110, 163, 255, 0.15);
+    }
+
+    .skill-card img {
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #7a8db0;
+      font-size: 0.95rem;
+      margin-top: 5rem;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner { 
+        padding: 10px 16px; 
+      }
+      .menu { 
+        gap: 8px; 
+        flex-wrap: wrap; 
+      }
+      .menu a { 
+        padding: 8px; 
+        font-size: 14px; 
+      }
+      main {
+        padding: 3rem 1.5rem;
+      }
+      .page-title {
+        font-size: 2.5rem;
+      }
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .school-logos {
+        order: -1;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" role="banner" aria-label="Site header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Nancy Abi Farah — Home">
+      <div class="logo" aria-hidden="true">NA</div>
+      <div class="brand-text" style="line-height:1;">
+        <div class="brand-name" style="font-weight:700;color:#fff">Nancy Abi Farah</div>
+        <div class="brand-sub" style="font-size:12px;color:#9fb8ff">AI and Software Engineer</div>
+      </div>
+    </a>
+
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <ul class="menu" role="menubar" aria-label="Primary navigation">
+        <li role="none">
+          <a href="index.html" data-nav="index.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v8H6v-8H3z"></path></svg>
+            </span>
+            <span class="label">Home</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="about.html" data-nav="about.html" role="menuitem" class="active">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"></path></svg>
+            </span>
+            <span class="label">About</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="education.html" data-nav="education.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2L1 7l11 5 9-4.09V17h2V7zM3 9.15v3.7l6 2.73V19h2v-3.42l6-2.73v-3.7L12 12z"></path></svg>
+            </span>
+            <span class="label">Education</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="projects.html" data-nav="projects.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"></path></svg>
+            </span>
+            <span class="label">Projects</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="experiences.html" data-nav="experiences.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M10 2h4v2h5v4H5V4h5V2zM3 9h18v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+            </span>
+            <span class="label">Experiences</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 2h7l5 5v13a2 2 0 01-2 2H6z"></path></svg>
+            </span>
+            <span class="label">Resume</span>
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="certifications.html" data-nav="certifications.html" role="menuitem">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 9l-4 3.5L17 19l-5-3-5 3 1-6.5L2 9l5.5-1.5z"></path></svg>
+            </span>
+            <span class="label">Certifications</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Know Who <span class="highlight">I Am</span></h1>
+
+  <div class="about-content">
+    <div class="about-text">
+      <p>
+        Hi, I am <strong>Nancy Abi Farah</strong>, a final-year engineering student at <a href="https://www.centralesupelec.fr/" target="_blank">CentraleSupélec</a>.
+      </p>
+
+      <p>
+        Before joining CentraleSupélec, I spent four years at <a href="https://www.esib.usj.edu.lb/" target="_blank">École Supérieure d'Ingénieurs de Beyrouth</a>, where I gained a strong foundation in general engineering and computer science, and full-stack development.
+      </p>
+
+      <p>
+        I'm particularly passionate about <strong>Artificial Intelligence</strong>, which is why I've focused my academic projects around AI, such as prediction systems, obstacle detection, and recommendation systems. My most recent internship at Alten Paris gave me hands-on experience working on advanced AI solutions for digital transformation, further fueling my interest in applied AI engineering.
+      </p>
+
+      <p>
+        This portfolio reflects my journey, showcasing not only my projects, education, and experiences, but also the certifications I've earned along the way. You'll find insights into the <a href="projects.html">AI-driven solutions</a> I've worked on, the challenges I've tackled, and the skills I've developed through formal training and hands-on work.
+      </p>
+    </div>
+
+    <div class="school-logos">
+      <div class="logo-item">
+        <img src="cs.png" alt="CentraleSupélec" style="max-height: 200px;">
+      </div>
+      <div class="logo-item">
+        <img src="esib.png" alt="ESIB" style="max-height: 200px;">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title"><span class="highlight">Expertise</span> I Possess</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+    </div>
+    <div class="skill-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="Scikit‑learn">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy">
+    </div>
+  </div>
+
+  <h2 class="section-title"><span class="highlight">Tools</span> I use</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg" alt="Google Colab">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="Jupyter">
+    </div>
+    <div class="skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" alt="Arduino">
+    </div>
+</main>
+
+<footer>
+  <div>© <span id="year"></span> Nancy Abi Farah</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function markActive(){
+    try {
+      const path = location.pathname.replace(/\/+$/, '') || 'index.html';
+      document.querySelectorAll('.menu a').forEach(a=>{
+        const nav = a.getAttribute('data-nav') || new URL(a.href, location.origin).pathname;
+        const navNormalized = (nav || '').replace(/\/+$/, '') || 'index.html';
+        if (navNormalized === path || (path === '/' && navNormalized === 'index.html')) {
+          a.classList.add('active');
+          a.setAttribute('aria-current','page');
+        } else {
+          a.classList.remove('active');
+          a.removeAttribute('aria-current');
+        }
+      });
+    } catch(e){ /* ignore */ }
+  })();
+</script>
+
+</body>
+</html>

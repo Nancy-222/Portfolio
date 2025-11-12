@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume — Nancy Abi Farah</title>
+  <meta name="description" content="Resume / CV — Nancy Abi Farah. AI & Software Engineer. Downloadable PDF and detailed sections." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/resume.css">
+</head>
+<body>
+  <!-- shared header will be injected by header-loader.js (keeps navbar identical across pages) -->
+  <div id="site-header"></div>
+
+  <main class="wrap" style="padding:48px 28px 120px;">
+    <div class="resume-controls" aria-hidden="false" style="text-align:center; margin-bottom:26px;">
+      <a class="btn btn-primary download-cv" href="Nancy ABI FARAH CV.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:8px; vertical-align:middle; fill:currentColor;">
+          <path d="M12 3v10m0 0 4-4M12 13l-4-4M21 21H3"/>
+        </svg>
+        Download CV
+      </a>
+    </div>
+
+    <div class="resume-viewport">
+      <!-- center a paper-like resume card -->
+      <article class="resume-paper" role="article" aria-labelledby="resume-name">
+        <header class="resume-paper__header">
+          <h1 id="resume-name">Nancy Abi Farah</h1>
+          <p class="resume-subtitle">AI & Software Engineer — Full Stack Development</p>
+
+          <div class="resume-contacts" aria-label="Contact information">
+            <span class="contact"><svg class="cicon" viewBox="0 0 24 24"><path d="M21 8v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/></svg> nancy.abi.farah@example.com</span>
+            <span class="contact"><svg class="cicon" viewBox="0 0 24 24"><path d="M22 16.92V21a1 1 0 0 1-1 1 19 19 0 0 1-8.63-2.39 19 19 0 0 1-6-6A19 19 0 0 1 2 3a1 1 0 0 1 1-1h4.09a1 1 0 0 1 1 .75c.12.52.26 1.39.32 1.86a1 1 0 0 1-.25.86L7.6 7.6a14 14 0 0 0 7.8 7.8l1.25-1.25a1 1 0 0 1 .86-.25c.47.06 1.34.2 1.86.32a1 1 0 0 1 .75 1V21z"/></svg> +33 7 80 74 65 7</span>
+            <span class="contact"><svg class="cicon" viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 9l-4 3.5L17 19l-5-3-5 3 1-6.5L2 9l5.5-1.5z"/></svg> paris‑saclay</span>
+            <span class="contact"><svg class="cicon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg> github.com/Nancy-222</span>
+          </div>
+        </header>
+
+        <hr class="divider">
+
+        <section class="section" aria-labelledby="exp-heading">
+          <div class="section-header">
+            <h2 id="exp-heading">Professional Experiences</h2>
+          </div>
+
+          <div class="item">
+            <h3 class="item-title">AI Engineer Intern <span class="muted">— Ampere Software / Renault Group</span></h3>
+            <div class="item-meta">May 2025 — Oct 2025</div>
+            <ul class="bullets">
+              <li>Designed a Python/LangChain-based framework to validate and optimize LLM-powered AI agents for conversational in-car services; focused on robustness and explainability.</li>
+              <li>Built evaluation pipelines and reproducibility tests; improved answer relevancy and latency metrics in constrained environments.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <h3 class="item-title">ML Software Engineer Intern <span class="muted">— E‑voluciona by Intelcia</span></h3>
+            <div class="item-meta">Apr 2024 — Aug 2024</div>
+            <ul class="bullets">
+              <li>Implemented Retrieval-Augmented Generation pipelines and developed improved semantic chunking + QA retriever components.</li>
+              <li>Worked with LangChain, OpenAI, embeddings, and tuned retrieval stacks to increase QA accuracy.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <h3 class="item-title">Data Scientist Intern <span class="muted">— Africa Verify</span></h3>
+            <div class="item-meta">Jun 2023 — Sep 2023</div>
+            <ul class="bullets">
+              <li>Automated data extraction pipelines and deployed NLP-based extractors, saving ~95% time across daily tasks.</li>
+              <li>Used BeautifulSoup, Selenium, NER, and custom rule-based extractors.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section" aria-labelledby="edu-heading">
+          <div class="section-header">
+            <h2 id="edu-heading">Education</h2>
+          </div>
+
+          <div class="item">
+            <h3 class="item-title">Engineering Degree — Artificial Intelligence Engineering</h3>
+            <div class="item-meta">CentraleSupélec · Sep 2024 — present</div>
+            <p class="small">Key courses: Deep Learning, Reinforcement Learning, Computer Vision, Natural Language Processing.</p>
+          </div>
+
+          <div class="item">
+            <h3 class="item-title">Exchange Semester — Data‑Driven Entrepreneurship</h3>
+            <div class="item-meta">ESSEC Business School · Jan 2024 — May 2024</div>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills & Tools</h2>
+          <p class="small">Python, PyTorch, TensorFlow, OpenCV, LangChain, LLMs (OpenAI/Claude), SQL, Docker, Kubernetes, CI/CD, Git, Linux</p>
+        </section>
+
+        <footer class="resume-paper__footer">
+          <p class="small muted">This is a web presentation of the CV. Use the "Download CV" button above to get the printable PDF version.</p>
+        </footer>
+      </article>
+
+      <!-- optional: embedded PDF viewer on wide screens (hidden on small screens) -->
+      <aside class="resume-pdf">
+        <iframe src="Nancy ABI FARAH CV.pdf" title="Nancy Abi Farah — Resume" frameborder="0"></iframe>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/header-loader.js" defer></script>
+</body>
+</html>
